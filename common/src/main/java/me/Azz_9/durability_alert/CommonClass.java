@@ -7,7 +7,8 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.NonNull;
+
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +21,7 @@ public class CommonClass {
 
 	public static Minecraft MINECRAFT;
 
-	private static final @NonNull Map<String, Long> lastPingTime = new HashMap<>();
+	private static final @NotNull Map<String, Long> lastPingTime = new HashMap<>();
 
     // The loader specific projects are able to import and use any code from the common project. This allows you to
     // write the majority of your code here and load it from your loader specific projects. This example has some
