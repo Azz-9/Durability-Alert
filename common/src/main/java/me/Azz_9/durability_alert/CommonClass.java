@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
@@ -61,7 +62,13 @@ public class CommonClass {
 				player.sendOverlayMessage(message);
 			}
 			if (Config.INSTANCE.alertType != Config.AlertType.MESSAGE) {
-				MINECRAFT.getSoundManager().play(SimpleSoundInstance.forUI(Config.INSTANCE.sound, Config.INSTANCE.pitch, Config.INSTANCE.volume));
+				MINECRAFT.getSoundManager().play(
+						SimpleSoundInstance.forUI(
+								BuiltInRegistries.SOUND_EVENT.wrapAsHolder(Config.INSTANCE.sound),
+								Config.INSTANCE.pitch,
+								Config.INSTANCE.volume
+						)
+				);
 			}
 		}
 	}
