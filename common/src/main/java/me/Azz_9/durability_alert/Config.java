@@ -15,7 +15,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -24,6 +24,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import me.Azz_9.durability_alert.platform.Services;
 
@@ -49,11 +50,8 @@ public class Config {
                         soundEvent = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(in.nextString()));
                     } catch (Exception _) {
                     }
-                    if (soundEvent == null) {
-                        return SoundEvents.ANVIL_LAND;
-                    }
-                    return soundEvent;
-                }
+					return Objects.requireNonNullElse(soundEvent, SoundEvents.ANVIL_LAND);
+				}
             })
             .registerTypeHierarchyAdapter(Item.class, new TypeAdapter<Item>() {
                 @Override
@@ -124,13 +122,13 @@ public class Config {
         MESSAGE("durability_alert.alert_type.message"),
         SOUND_AND_MESSAGE("durability_alert.alert_type.sound_and_message");
 
-        private final @NonNull String translationKey;
+		private final @NotNull String translationKey;
 
-        AlertType(@NonNull String translationKey) {
+		AlertType(@NotNull String translationKey) {
             this.translationKey = translationKey;
         }
 
-        public @NonNull String getTranslationKey() {
+		public @NotNull String getTranslationKey() {
             return translationKey;
         }
     }
@@ -139,13 +137,13 @@ public class Config {
         WHITELIST("durability_alert.list_type.whitelist"),
         BLACKLIST("durability_alert.list_type.blacklist");
 
-        private final @NonNull String translationKey;
+		private final @NotNull String translationKey;
 
-        ListType(@NonNull String translationKey) {
+		ListType(@NotNull String translationKey) {
             this.translationKey = translationKey;
         }
 
-        public @NonNull String getTranslationKey() {
+		public @NotNull String getTranslationKey() {
             return translationKey;
         }
     }
